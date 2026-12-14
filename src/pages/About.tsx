@@ -1,102 +1,90 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { useContact } from '../context/ContactContext';
-import { Recycle, ShieldCheck, Clock, Award } from 'lucide-react';
+import { MapPin, Scale, WalletCards } from "lucide-react";
+import SectionTitle from "../components/SectionTitle";
+import { useBusiness } from "../BusinessContext";
 
-const About = () => {
-  const { details } = useContact();
-
-  const values = [
-    {
-      title: 'HONEST WEIGHING',
-      description: 'WE USE CERTIFIED DIGITAL SCALES TO ENSURE 100% ACCURACY IN EVERY TRANSACTION.',
-      icon: ShieldCheck
-    },
-    {
-      title: 'FAST SERVICE',
-      description: 'WE VALUE YOUR TIME. OUR PICKUP AND WEIGHING PROCESS IS QUICK AND EFFICIENT.',
-      icon: Clock
-    },
-    {
-      title: 'BEST RATES',
-      description: 'WE MONITOR MARKET TRENDS DAILY TO PROVIDE YOU WITH THE HIGHEST POSSIBLE VALUE.',
-      icon: Award
-    }
-  ];
-
+export default function About() {
+  const business = useBusiness();
   return (
-    <div className="flex flex-col w-full space-y-24 pb-24">
-      {/* Header Section */}
-      <section className="bg-slate-900 py-24 text-white text-center space-y-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="max-w-4xl mx-auto px-4"
-        >
-          <h1 className="text-4xl md:text-6xl font-extrabold uppercase tracking-tight">
-            {details.aboutTitle}
-          </h1>
-          <p className="text-slate-400 max-w-2xl mx-auto text-lg uppercase">
-            {details.aboutSubtitle}
-          </p>
-        </motion.div>
-      </section>
-
-      {/* Story Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm font-bold uppercase">
-              <Recycle className="w-4 h-4 mr-2" />
-              OUR STORY
+    <section className="section">
+      <div className="wrap">
+        <SectionTitle
+          eyebrow="About the business"
+          title={business.business_name && business.established
+            ? `${business.business_name} · established ${business.established}.`
+            : "About the business"}
+          description={
+            business.about_description ||
+            (business.business_name && business.address
+              ? `${business.business_name} is based at ${business.address}`
+              : "Business information could not be loaded. Please retry using the notice above.")
+          }
+        />
+        <div className="about-intro">
+          <aside className="about-aside">
+            <div className="eyebrow" style={{ color: "var(--acid)" }}>
+              At a glance
             </div>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 leading-tight uppercase">
-              {details.aboutStoryTitle}
-            </h2>
-            <div className="space-y-6 text-slate-600 text-lg leading-relaxed uppercase">
-              <p>{details.aboutStoryContent1}</p>
-              <p>{details.aboutStoryContent2}</p>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="aspect-square rounded-[3rem] overflow-hidden shadow-2xl">
-              <img 
-                src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&q=80" 
-                alt="Recycling Facility" 
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-            <div className="absolute -bottom-10 -left-10 bg-white p-8 rounded-3xl shadow-xl border border-slate-100 hidden md:block">
-              <div className="text-4xl font-black text-primary mb-1 uppercase">15+</div>
-              <div className="text-sm font-bold text-slate-500 uppercase tracking-wider">YEARS OF TRUST</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Values Section */}
-      <section className="py-24 bg-slate-50 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 space-y-4">
-            <h2 className="text-4xl font-extrabold text-slate-900 uppercase tracking-tight">OUR CORE VALUES</h2>
-            <p className="text-slate-600 max-w-2xl mx-auto uppercase">WHAT MAKES US THE PREFERRED CHOICE FOR RECYCLING IN CHENNAI.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {values.map((value, index) => (
-              <div key={index} className="bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-100 space-y-6 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto">
-                  <value.icon className="w-8 h-8" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 uppercase">{value.title}</h3>
-                <p className="text-slate-600 uppercase leading-relaxed">{value.description}</p>
+            {business.business_name && (
+              <h2 className="serif">{business.business_name}</h2>
+            )}
+            {business.address && (
+              <p>
+                <MapPin size={16} aria-hidden="true" /> {business.address}
+              </p>
+            )}
+            {business.established && (
+              <p>Established {business.established}</p>
+            )}
+          </aside>
+          <div className="about-copy">
+            <p>
+              {business.about_description || "Business details are being updated."} {business.service_area || "Contact the shop to confirm the service area."}{" "}
+              {business.pickup_minimum_kg
+                ? `Pickup requests require at least ${business.pickup_minimum_kg} kg.`
+                : "Contact the shop to confirm the pickup minimum."}
+            </p>
+            <p>
+              {business.weighing || "Current weighing details are unavailable."}{" "}
+              {business.payment_methods
+                ? `Payment is by ${business.payment_methods}.`
+                : "Current payment details are unavailable."}{" "}
+              {business.pickup_policy}
+            </p>
+            <div className="timeline">
+              <div className="timeline-item">
+                <strong>{business.established || "—"}</strong>
+                <p>Year established</p>
               </div>
-            ))}
+              <div className="timeline-item">
+                <strong>{business.pickup_minimum_kg ? `${business.pickup_minimum_kg} kg` : "—"}</strong>
+                <p>Minimum for pickup requests</p>
+              </div>
+              <div className="timeline-item">
+                <strong>{business.service_area || "—"}</strong>
+                <p>Pickup service area</p>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
-    </div>
+        <div className="section-head" style={{ marginTop: 80 }}>
+          <div>
+            <div className="eyebrow">How we work</div>
+            <h2>Clear weighing and payment.</h2>
+          </div>
+        </div>
+        <div className="service-catalog">
+          <article className="catalog-item">
+            <Scale size={22} aria-hidden="true" />
+            <h3>{business.weighing || "Weighing"}</h3>
+            <p>{business.weighing || "Current weighing details are unavailable."}</p>
+          </article>
+          <article className="catalog-item">
+            <WalletCards size={22} aria-hidden="true" />
+            <h3>{business.payment_methods || "Payment"}</h3>
+            <p>{business.payment_methods || "Current payment details are unavailable."}</p>
+          </article>
+        </div>
+      </div>
+    </section>
   );
-};
-
-export default About;
+}

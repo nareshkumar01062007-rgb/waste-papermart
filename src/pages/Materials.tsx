@@ -1,101 +1,103 @@
-import React from 'react';
-import { Package, Search } from 'lucide-react';
-import { useContact } from '../context/ContactContext';
-import { motion } from 'motion/react';
+import { useMemo, useState } from "react";
+import { Search } from "lucide-react";
+import SectionTitle from "../components/SectionTitle";
+import MaterialCards from "../components/MaterialCards";
+import { useBusiness } from "../BusinessContext";
 
-const Materials = () => {
-  const { materials } = useContact();
-  const [searchTerm, setSearchTerm] = React.useState('');
-
-  const filteredMaterials = materials.filter((m: any) => 
-    m.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    m.category.toLowerCase().includes(searchTerm.toLowerCase())
+export default function Materials() {
+  const business = useBusiness();
+  const items = business.materials;
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All materials");
+  const error = business.error;
+  const loading = business.loading;
+  const categories = useMemo(
+    () => ["All materials", ...new Set(items.map((item) => item.category))],
+    [items],
   );
-
+  const visible = items.filter((item) => {
+    const matchesCategory =
+      category === "All materials" || item.category === category;
+    const term = query.trim().toLowerCase();
+    return (
+      matchesCategory &&
+      (!term || `${item.name} ${item.description}`.toLowerCase().includes(term))
+    );
+  });
   return (
-    <div className="flex flex-col w-full space-y-16 pb-24">
-      {/* Header */}
-      <section className="bg-slate-50 py-20 border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
-          <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 uppercase tracking-tight">MATERIALS WE BUY</h1>
-          <p className="text-slate-600 max-w-2xl mx-auto text-lg uppercase">
-            WE ACCEPT A WIDE VARIETY OF SCRAP MATERIALS. IF YOU HAVE SOMETHING NOT LISTED HERE, FEEL FREE TO CONTACT US.
-          </p>
-          
-          <div className="max-w-xl mx-auto relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
-            <input
-              type="text"
-              placeholder="SEARCH MATERIALS (E.G. COPPER, PAPER)..."
-              className="w-full pl-12 pr-6 py-4 rounded-2xl border border-slate-200 outline-none focus:ring-2 focus:ring-primary transition-all uppercase text-sm font-medium"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+    <section className="section">
+      <div className="wrap">
+        <SectionTitle
+          eyebrow="Materials we buy"
+          title="What are you ready to recycle?"
+          description="Browse the current material list. If your item is not shown, contact us to check whether we can accept it."
+        />
+        <div
+          className="material-tools"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: 10,
+            marginBottom: 22,
+          }}
+        >
+          <label
+            className="field"
+            style={{ position: "relative", flex: "1 1 260px" }}
+          >
+            <span className="sr-only">Search materials</span>
+            <Search
+              size={17}
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: 15,
+                left: 13,
+                color: "var(--muted)",
+              }}
             />
-          </div>
-        </div>
-      </section>
-
-      {/* Materials Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-          {filteredMaterials.map((material: any, index: number) => (
-            <motion.div
-              key={material.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: index * 0.05 }}
-              className="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden flex flex-col card-hover"
+            <input
+              aria-label="Search materials"
+              placeholder="Search materials"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              style={{ paddingLeft: 40 }}
+            />
+          </label>
+          <label className="field">
+            <span className="sr-only">Filter material category</span>
+            <select
+              aria-label="Filter material category"
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
             >
-              <div className="h-48 w-full overflow-hidden bg-slate-100 relative group">
-                {material.image ? (
-                  <img 
-                    src={material.image} 
-                    alt={material.name} 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
-                    referrerPolicy="no-referrer"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-slate-300">
-                    <Package className="w-12 h-12" />
-                  </div>
-                )}
-                <div className="absolute top-4 right-4">
-                  <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-slate-600 text-[10px] font-bold uppercase tracking-wider shadow-sm">
-                    {material.category}
-                  </span>
-                </div>
-              </div>
-              <div className="p-6 flex flex-col items-center text-center flex-1">
-                <h3 className="text-xl font-bold text-slate-900 mb-3 uppercase">{material.name}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-4 uppercase">{material.description}</p>
-                <div className="mt-auto w-full pt-4 border-t border-slate-100">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">ESTIMATED RATE</span>
-                    <span className="text-xl font-extrabold text-primary">₹{material.defaultPrice}/KG</span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+              {categories.map((option) => (
+                <option key={option}>{option}</option>
+              ))}
+            </select>
+          </label>
+          <span className="mono muted" aria-live="polite">
+            {visible.length} materials
+          </span>
         </div>
-        
-        {filteredMaterials.length === 0 && (
-          <div className="text-center py-24 space-y-4">
-            <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-400">
-              <Search className="w-10 h-10" />
-            </div>
-            <p className="text-slate-500 font-bold uppercase">NO MATERIALS FOUND MATCHING YOUR SEARCH</p>
-            <button 
-              onClick={() => setSearchTerm('')}
-              className="text-primary font-bold hover:underline uppercase"
-            >
-              CLEAR SEARCH
-            </button>
-          </div>
+        {error && (
+          <p className="notice notice--error" role="alert">
+            {error} Please contact us directly.
+          </p>
         )}
-      </section>
-    </div>
+        {loading ? (
+          <div className="loading-state" role="status">
+            Loading materials…
+          </div>
+        ) : (
+          <MaterialCards items={visible} />
+        )}
+        <p className="muted" style={{ marginTop: 24 }}>
+          Material acceptance and rates may vary. Contact us to confirm before
+          arranging collection.
+        </p>
+      </div>
+    </section>
   );
-};
-
-export default Materials;
+}

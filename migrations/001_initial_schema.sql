@@ -1,0 +1,97 @@
+CREATE TABLE IF NOT EXISTS admins (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS materials (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  slug VARCHAR(140) NOT NULL UNIQUE,
+  description VARCHAR(1000) NOT NULL DEFAULT '',
+  category VARCHAR(80) NOT NULL DEFAULT 'Other',
+  image_url VARCHAR(2048) NULL,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_material_active_order(active,sort_order,name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS prices (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  material_id BIGINT UNSIGNED NOT NULL,
+  price_per_kg DECIMAL(12,2) NOT NULL,
+  currency CHAR(3) NOT NULL DEFAULT 'INR',
+  created_by VARCHAR(254) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_price_latest(material_id,created_at),
+  CONSTRAINT fk_prices_material FOREIGN KEY(material_id) REFERENCES materials(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS enquiries (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  customer_name VARCHAR(100) NOT NULL,
+  phone VARCHAR(24) NOT NULL,
+  address VARCHAR(500) NOT NULL,
+  area VARCHAR(100) NOT NULL,
+  pincode CHAR(6) NOT NULL,
+  approx_quantity_kg DECIMAL(12,2) NOT NULL,
+  preferred_pickup_date DATE NULL,
+  message VARCHAR(2000) NULL,
+  photo_url VARCHAR(2048) NULL,
+  status ENUM('new','pending','contacted','scheduled','completed','cancelled') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_enquiries_status_date(status,created_at),
+  INDEX idx_enquiries_phone(phone,created_at),
+  INDEX idx_enquiries_area(area,created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS enquiry_materials (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  enquiry_id BIGINT UNSIGNED NOT NULL,
+  material_id BIGINT UNSIGNED NULL,
+  material_name_snapshot VARCHAR(150) NOT NULL,
+  INDEX idx_enquiry_materials_enquiry(enquiry_id),
+  CONSTRAINT fk_em_enquiry FOREIGN KEY(enquiry_id) REFERENCES enquiries(id) ON DELETE CASCADE,
+  CONSTRAINT fk_em_material FOREIGN KEY(material_id) REFERENCES materials(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS gallery_images (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  image_url VARCHAR(2048) NOT NULL,
+  caption VARCHAR(250) NOT NULL DEFAULT '',
+  source_type ENUM('illustrative','owner_uploaded') NOT NULL DEFAULT 'owner_uploaded',
+  sort_order INT NOT NULL DEFAULT 0,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_gallery_active_order(active,sort_order,created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS business_settings (
+  setting_key VARCHAR(100) NOT NULL PRIMARY KEY,
+  setting_value VARCHAR(1000) NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS email_delivery_logs (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  enquiry_id BIGINT UNSIGNED NOT NULL,
+  provider VARCHAR(40) NOT NULL,
+  status ENUM('sent','failed') NOT NULL,
+  provider_message_id VARCHAR(255) NULL,
+  error_code VARCHAR(100) NULL,
+  attempted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_email_log_enquiry(enquiry_id,attempted_at),
+  CONSTRAINT fk_email_log_enquiry FOREIGN KEY(enquiry_id) REFERENCES enquiries(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS schema_migrations (
+  version VARCHAR(190) NOT NULL PRIMARY KEY,
+  applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

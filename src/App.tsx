@@ -1,33 +1,42 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { ContactProvider } from './context/ContactContext';
-import Layout from './components/Layout';
-import Home from './pages/Home';
-import About from './pages/About';
-import Materials from './pages/Materials';
-import Prices from './pages/Prices';
-import Gallery from './pages/Gallery';
-import Contact from './pages/Contact';
-import Admin from './pages/Admin';
-
-function App() {
+import { Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Materials from "./pages/Materials";
+import Prices from "./pages/Prices";
+import Services from "./pages/Services";
+import Gallery from "./pages/Gallery";
+import Contact from "./pages/Contact";
+import Pickup from "./pages/Pickup";
+import Admin from "./pages/Admin";
+import { BusinessProvider } from "./BusinessContext";
+export default function App() {
   return (
-    <ContactProvider>
-      <Router>
-        <Routes>
-          <Route path="/" element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route path="about" element={<About />} />
-            <Route path="materials" element={<Materials />} />
-            <Route path="prices" element={<Prices />} />
-            <Route path="gallery" element={<Gallery />} />
-            <Route path="contact" element={<Contact />} />
-            <Route path="admin" element={<Admin />} />
-          </Route>
-        </Routes>
-      </Router>
-    </ContactProvider>
+    <BusinessProvider>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="materials" element={<Materials />} />
+          <Route path="prices" element={<Prices />} />
+          <Route path="services" element={<Services />} />
+          <Route path="gallery" element={<Gallery />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="pickup" element={<Pickup />} />
+          <Route
+            path="*"
+            element={
+              <main className="container section">
+                <h1>Page not found</h1>
+                <a className="btn btn-primary" href="/">
+                  Return home
+                </a>
+              </main>
+            }
+          />
+        </Route>
+        <Route path="admin/*" element={<Admin />} />
+      </Routes>
+    </BusinessProvider>
   );
 }
-
-export default App;
