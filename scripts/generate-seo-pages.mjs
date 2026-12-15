@@ -6,7 +6,7 @@ import mysql from "mysql2/promise";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = resolve(root, "dist");
-const siteUrl = "https://rh-waste-paper-mart.netlify.app";
+const siteUrl = "https://rh-wastepaper-mart.netlify.app";
 const routes = JSON.parse(await readFile(resolve(root, "src/seo-pages.json"), "utf8"));
 const fallback = JSON.parse(await readFile(resolve(root, "src/seo-settings-fallback.json"), "utf8"));
 let business = { ...fallback };

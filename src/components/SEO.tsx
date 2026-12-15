@@ -3,7 +3,7 @@ import { useBusiness } from "../BusinessContext";
 import pages from "../seo-pages.json";
 import fallbackSettings from "../seo-settings-fallback.json";
 
-const SITE_URL = "https://rh-waste-paper-mart.netlify.app";
+const SITE_URL = "https://rh-wastepaper-mart.netlify.app";
 type SEOPage = { title: string; description: string; heading: string; summary: string };
 const routePages = pages as Record<string, SEOPage>;
 type Business = {
