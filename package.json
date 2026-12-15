@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --configLoader runner",
-    "build": "tsc -b && vite build --configLoader runner && node scripts/write-netlify-redirects.mjs",
+    "build": "tsc -b && vite build --configLoader runner && node scripts/write-netlify-redirects.mjs && node scripts/generate-seo-pages.mjs",
     "preview": "vite preview --configLoader runner",
     "lint": "tsc --noEmit",
     "db:migrate": "tsx scripts/migrate.ts",

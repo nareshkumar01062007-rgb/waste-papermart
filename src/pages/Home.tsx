@@ -54,8 +54,15 @@ export default function Home() {
               01 / MATERIALS IN MOTION
             </span>
             <img
-              src={`https://images.unsplash.com/${heroPhoto}?auto=format&fit=crop&w=1200&q=85`}
+              src={`https://images.unsplash.com/${heroPhoto}?auto=format&fit=crop&w=960&q=76`}
+              srcSet={`https://images.unsplash.com/${heroPhoto}?auto=format&fit=crop&w=640&q=72 640w, https://images.unsplash.com/${heroPhoto}?auto=format&fit=crop&w=960&q=76 960w, https://images.unsplash.com/${heroPhoto}?auto=format&fit=crop&w=1280&q=76 1280w`}
+              sizes="(max-width: 800px) 100vw, 50vw"
               alt="Illustrative image of recyclable materials being sorted; not a photograph of R.H WASTE PAPER MART"
+              width={1200}
+              height={900}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               onError={(event) => {
                 event.currentTarget.style.display = "none";
               }}

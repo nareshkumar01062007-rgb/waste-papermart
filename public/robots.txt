@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://rh-waste-paper-mart.netlify.app/sitemap.xml

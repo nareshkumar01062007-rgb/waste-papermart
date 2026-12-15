@@ -10,6 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { phoneHref, useBusiness, whatsappHref } from "../BusinessContext";
+import SEO from "./SEO";
 
 const links = [
   ["About", "/about"],
@@ -43,10 +44,12 @@ export default function Layout() {
   const [open, setOpen] = useState(false);
   const business = useBusiness();
   const location = useLocation();
+  const seoPath = location.pathname === "/" ? "/" : location.pathname.replace(/\/+$/, "");
   useEffect(() => setOpen(false), [location.pathname]);
 
   return (
     <>
+      <SEO path={seoPath || "/"} />
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>

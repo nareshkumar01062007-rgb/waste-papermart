@@ -7,6 +7,6 @@ const outputDirectory = resolve(projectRoot, "dist");
 await mkdir(outputDirectory, { recursive: true });
 await writeFile(
   resolve(outputDirectory, "_redirects"),
-  "/* /index.html 200\n",
+  "/admin /admin/index.html 200\n/admin/* /admin/index.html 200\n/* /index.html 200\n",
   "utf8",
 );

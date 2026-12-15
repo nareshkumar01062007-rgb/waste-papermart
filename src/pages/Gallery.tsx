@@ -62,6 +62,7 @@ export default function Gallery() {
                 src={photo.image_url}
                 alt={`${photo.caption}${photo.source_type === "illustrative" ? " — illustrative industry photograph" : ""}`}
                 loading={photo.id === -1 ? "eager" : "lazy"}
+                decoding="async"
                 onError={(event) => {
                   event.currentTarget.style.display = "none";
                 }}

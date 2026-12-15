@@ -10,6 +10,7 @@ import Contact from "./pages/Contact";
 import Pickup from "./pages/Pickup";
 import Admin from "./pages/Admin";
 import { BusinessProvider } from "./BusinessContext";
+import SEO from "./components/SEO";
 export default function App() {
   return (
     <BusinessProvider>
@@ -35,7 +36,7 @@ export default function App() {
             }
           />
         </Route>
-        <Route path="admin/*" element={<Admin />} />
+        <Route path="admin/*" element={<><SEO path="/admin" /><Admin /></>} />
       </Routes>
     </BusinessProvider>
   );

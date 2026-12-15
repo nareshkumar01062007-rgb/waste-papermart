@@ -1,0 +1,50 @@
+{
+  "/": {
+    "title": "Waste Paper Buyers in {{location}} | {{business_name}}",
+    "description": "{{business_name}} buys waste paper and listed recyclable materials in {{location}}. Contact the shop to confirm current rates or request pickup.",
+    "heading": "Waste Paper Buyers in {{location}}",
+    "summary": "{{business_name}} is a waste paper buyer and scrap dealer in {{location}}. Browse the materials currently listed, confirm current buying rates, or send a pickup enquiry."
+  },
+  "/about": {
+    "title": "About {{business_name}} | {{location}} Scrap Dealer",
+    "description": "Learn about {{business_name}} in {{location}}. Find the business's current address, operating hours, and contact information.",
+    "heading": "About {{business_name}}",
+    "summary": "{{business_name}} is a scrap trading and recycling business in {{location}}. Business details shown on the website are maintained by the owner."
+  },
+  "/materials": {
+    "title": "Waste Paper & Scrap Buyers in {{location}} | Materials",
+    "description": "{{business_name}} buys materials currently listed on its website in {{location}}. Confirm acceptance and current rates directly with the business.",
+    "heading": "Waste Paper and Scrap Materials We Buy",
+    "summary": "Browse materials currently listed by {{business_name}}. Contact the shop to confirm whether an item is accepted and ask about its current buying rate."
+  },
+  "/prices": {
+    "title": "Current Scrap Prices in {{location}} | {{business_name}}",
+    "description": "Current purchase rates are confirmed directly after material assessment. Contact {{business_name}} in {{location}} about waste paper and recyclable materials.",
+    "heading": "Ask About Current Scrap Prices",
+    "summary": "{{business_name}} confirms current buying rates directly. No fixed rates are published here; contact the business to ask about a material."
+  },
+  "/services": {
+    "title": "Waste Paper Pickup in {{location}} | {{business_name}}",
+    "description": "Request waste paper pickup from {{business_name}} in {{location}}. Check the service area and minimum pickup quantity set by the business before submitting.",
+    "heading": "Waste Paper Pickup and Scrap Trading",
+    "summary": "Review the services and current pickup details maintained by {{business_name}}. Confirm the minimum quantity, service area, and material acceptance before booking."
+  },
+  "/gallery": {
+    "title": "Recycling Gallery | {{business_name}} {{location}}",
+    "description": "View illustrative recycling industry photos and gallery images uploaded by {{business_name}}. Illustrative stock photos are identified and do not depict the business.",
+    "heading": "Recycling Industry Gallery",
+    "summary": "This gallery may include illustrative recycling industry photographs and owner-uploaded business photos. Illustrative images are identified and are not represented as actual business photos."
+  },
+  "/contact": {
+    "title": "Contact Waste Paper Buyers in {{location}} | {{business_name}}",
+    "description": "Contact {{business_name}}, a waste paper buyer and scrap dealer in {{location}}. Use the business's current phone, WhatsApp, email, address, or directions.",
+    "heading": "Contact R.H WASTE PAPER MART",
+    "summary": "Contact the business to ask about waste paper, cardboard, current buying rates, or pickup. The phone number, email, address, and opening hours come from business settings."
+  },
+  "/pickup": {
+    "title": "Waste Paper Pickup Request in {{location}} | {{business_name}}",
+    "description": "Request a scrap pickup in {{location}}. Check the service area and minimum quantity maintained by {{business_name}} before sending your enquiry.",
+    "heading": "Request a Waste Paper Pickup",
+    "summary": "Send a pickup enquiry for listed recyclable materials. The live form validates the current minimum pickup quantity and service details set by the business."
+  }
+}
